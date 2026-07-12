@@ -7,9 +7,15 @@ export interface MemberChoice {
 }
 
 export interface MenuChoice {
-  id: "americano" | "latte" | "mocha";
+  id: string;
   displayName: string;
   usesDairyMilk: boolean;
+  imagePath: string | null;
+}
+
+export interface ManagedMenuItem extends MenuChoice {
+  isActive: boolean;
+  sortOrder: number;
 }
 
 export interface BoardOrder {

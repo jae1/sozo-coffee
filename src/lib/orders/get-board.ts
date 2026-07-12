@@ -22,7 +22,7 @@ export async function getBoard(): Promise<BoardData> {
   const [{ data: session }, { data: members }, { data: menu }] = await Promise.all([
     db.from("coffee_sessions").select("id,status").eq("status", "open").maybeSingle(),
     db.from("members").select("id,display_name,disambiguator").eq("is_active", true).order("sort_order"),
-    db.from("menu_items").select("id,display_name,uses_dairy_milk").eq("is_active", true).order("sort_order"),
+    db.from("menu_items").select("id,display_name,uses_dairy_milk,image_path").eq("is_active", true).order("sort_order"),
   ]);
 
   let orders: BoardOrder[] = [];
@@ -62,6 +62,7 @@ export async function getBoard(): Promise<BoardData> {
       id: item.id,
       displayName: item.display_name,
       usesDairyMilk: item.uses_dairy_milk,
+      imagePath: item.image_path,
     })) as MenuChoice[],
     orders,
   };

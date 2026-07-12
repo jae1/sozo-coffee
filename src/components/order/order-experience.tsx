@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 
 type CartItem = {
   id: string;
-  menuItemId: "americano" | "latte" | "mocha";
+  menuItemId: string;
   drinkName: string;
   temperature: "hot" | "iced";
   note: string;
@@ -39,7 +39,7 @@ export function OrderExperience({
   const [identityType, setIdentityType] = useState<"member" | "guest">("member");
   const [memberId, setMemberId] = useState(memberSession?.memberId ?? initial.members[0]?.id ?? "");
   const [guestName, setGuestName] = useState("");
-  const [menuItemId, setMenuItemId] = useState<"americano" | "latte" | "mocha" | null>(null);
+  const [menuItemId, setMenuItemId] = useState<string | null>(null);
   const [temperature, setTemperature] = useState<"hot" | "iced">("hot");
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
@@ -236,11 +236,6 @@ export function OrderExperience({
                   </div>
                   <div className="menu-grid grid gap-3 sm:grid-cols-3">
                     {board.menu.map((item) => {
-                      const imgMap: Record<string, string> = {
-                        americano: "/americano.png",
-                        latte: "/latte.png",
-                        mocha: "/mocha.png",
-                      };
                       return (
                         <button
                           className="drink-card w-full"
@@ -250,7 +245,7 @@ export function OrderExperience({
                           type="button"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img alt={item.displayName} className="drink-card__img" src={imgMap[item.id] ?? "/americano.png"} />
+                          <img alt={item.displayName} className="drink-card__img" src={item.imagePath ?? "/americano.png"} />
                           <div className="flex-1 text-left">
                             <p className="text-lg font-bold leading-tight">{item.displayName}</p>
                           </div>

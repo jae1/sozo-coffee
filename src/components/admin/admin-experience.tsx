@@ -2,6 +2,7 @@
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { AppTabs } from "@/components/navigation/app-tabs";
+import { MenuManagement } from "@/components/menu/menu-management";
 import type { MemberSession } from "@/lib/auth/member-session";
 import { useEffect, useState } from "react";
 
@@ -104,6 +105,7 @@ export function AdminExperience({
             ))}
           </div>
         </section>
+        <MenuManagement />
       </main>
     </div>
   );

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AppTabs } from "@/components/navigation/app-tabs";
 import type { MemberSession } from "@/lib/auth/member-session";
+import { MenuManagement } from "@/components/menu/menu-management";
 
 function nextStatus(status: OrderStatus) {
   return status === "ordered" ? "in_progress" : status === "in_progress" ? "ready" : null;
@@ -108,6 +109,8 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
         </div>
         {message ? <p aria-live="polite" className="mb-5 rounded-xl bg-[var(--green-soft)] p-3 text-sm font-bold text-[var(--green)]">{message}</p> : null}
 
+        <MenuManagement />
+
         {!board.session ? (
           <section className="panel grid min-h-80 place-items-center p-8 text-center">
             <div><h2 className="empty-state-title">The café is closed.</h2><button className="primary-action mt-6 px-7" onClick={open}>Open café</button></div>
@@ -198,7 +201,11 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
                       <p className="mt-2 font-bold">{order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p>
                       {order.note ? <p className="mt-2 border-l-2 border-[var(--line)] pl-3 text-sm text-[var(--muted)]">{order.note}</p> : null}
                     </div>
-                    <button className="primary-action w-full p-3.5" disabled={updatingOrderId === order.id} onClick={() => advance(order)}>
+                    <button
+                      className={`barista-stage-action w-full ${order.status === "ordered" ? "barista-stage-action--start" : "barista-stage-action--ready"}`}
+                      disabled={updatingOrderId === order.id}
+                      onClick={() => advance(order)}
+                    >
                       {updatingOrderId === order.id ? "Updating..." : order.status === "ordered" ? "Start making" : "Mark ready"}
                     </button>
                   </article>

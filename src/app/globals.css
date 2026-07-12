@@ -922,6 +922,48 @@ button { cursor: pointer; }
   letter-spacing: 0;
 }
 
+.barista-stage-action {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  padding: 0 18px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.barista-stage-action--start {
+  border: 1.5px solid rgba(177, 74, 25, 0.35);
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.barista-stage-action--start:hover {
+  border-color: rgba(177, 74, 25, 0.55);
+  background: #f0d7c8;
+}
+
+.barista-stage-action--ready {
+  border: 1.5px solid var(--sbx-green);
+  background: var(--sbx-green);
+  color: white;
+}
+
+.barista-stage-action--ready:hover {
+  background: var(--sbx-green-hover);
+}
+
+.barista-stage-action:active {
+  transform: scale(0.99);
+}
+
+.barista-stage-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .status-board {
   display: grid;
   gap: 16px;
@@ -1720,4 +1762,150 @@ textarea.field { padding-block: 12px; }
     min-height: 54px;
     font-size: 1rem;
   }
+}
+/* Staff menu management */
+.menu-management {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.menu-management__header {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.menu-management__header h2 {
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.menu-management__header p:last-child {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: .35rem;
+}
+
+.menu-management__summary > span {
+  background: var(--green-soft);
+  border-radius: 999px;
+  color: var(--green);
+  flex: none;
+  font-size: .75rem;
+  font-weight: 800;
+  padding: .45rem .7rem;
+}
+
+.menu-management__summary {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: .6rem;
+}
+
+.menu-management__summary .secondary-action {
+  min-height: 2.75rem;
+  padding: .55rem .85rem;
+}
+
+.menu-add-form {
+  align-items: end;
+  background: var(--surface-soft);
+  border-radius: 1rem;
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  margin-top: 1.25rem;
+  padding: 1rem;
+}
+
+.menu-add-form > label:first-child span,
+.menu-dairy-toggle span {
+  display: block;
+  font-size: .8rem;
+  font-weight: 800;
+  margin-bottom: .4rem;
+}
+
+.menu-dairy-toggle {
+  align-items: center;
+  display: flex;
+  min-height: 3rem;
+  padding: 0 .4rem;
+}
+
+.menu-dairy-toggle input {
+  height: 1.2rem;
+  margin-right: .55rem;
+  width: 1.2rem;
+}
+
+.menu-dairy-toggle span { margin-bottom: 0; }
+.menu-add-form .primary-action { min-height: 3rem; padding-inline: 1rem; }
+
+.menu-message {
+  background: var(--green-soft);
+  border-radius: .8rem;
+  color: var(--green);
+  font-size: .85rem;
+  font-weight: 800;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+}
+
+.menu-message.is-error { background: #feecec; color: #a72727; }
+.menu-management__list { margin-top: 1rem; }
+
+.menu-management__item {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  padding: .85rem 0;
+}
+
+.menu-management__item img {
+  background: var(--surface-soft);
+  border-radius: .8rem;
+  height: 3rem;
+  object-fit: cover;
+  width: 3rem;
+}
+
+.menu-management__item h3 { font-weight: 900; }
+.menu-management__item p { color: var(--muted); font-size: .78rem; margin-top: .15rem; }
+.menu-management__empty { color: var(--muted); padding: 1rem 0; text-align: center; }
+
+.menu-availability {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 800;
+  min-height: 2.75rem;
+  padding: .55rem .8rem;
+}
+
+.menu-availability.is-active {
+  background: var(--green-soft);
+  border-color: transparent;
+  color: var(--green);
+}
+
+@media (max-width: 639px) {
+  .menu-management { padding: 1rem; }
+  .menu-management__header { display: grid; }
+  .menu-management__summary { justify-content: space-between; width: 100%; }
+  .menu-add-form { align-items: stretch; grid-template-columns: 1fr; }
+  .menu-dairy-toggle { min-height: 2.75rem; padding: 0; }
+  .menu-add-form .primary-action { width: 100%; }
+  .menu-management__item { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .menu-management__item img { height: 2.75rem; width: 2.75rem; }
+  .menu-availability { grid-column: 1 / -1; width: 100%; }
 }
