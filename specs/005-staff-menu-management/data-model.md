@@ -45,3 +45,20 @@ Customers and unauthenticated visitors have no menu-write capability.
 ## Order relationship
 
 Each order continues to reference exactly one `menu_items.id`. Creating an order requires the referenced item to be active at submission time. Later deactivation does not alter or hide the historical order.
+
+| Order field | Type | Rules |
+|-------------|------|-------|
+| `size` | Small, Medium, or Large | Required; defaults to Medium for backward compatibility |
+| `size_name` | Text | Snapshot of the size label at order time |
+
+The chosen size is stored per order and does not depend on later menu changes.
+
+## Drink Size
+
+Represents one of three stable size slots.
+
+| Field | Rules |
+|-------|-------|
+| `id` | Stable Small, Medium, or Large identity; not editable |
+| `display_name` | Administrator-editable, trimmed, 1-20 characters, unique case-insensitively |
+| `sort_order` | Stable order from smallest to largest |

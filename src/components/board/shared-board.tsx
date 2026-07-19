@@ -37,7 +37,7 @@ export function SharedBoard({ orders }: { orders: BoardOrder[] }) {
                     </span>
                   </div>
                   <p className="status-card__drink">
-                    {order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}
+                    {order.sizeLabel} · {order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}
                   </p>
                   {order.note ? <p className="status-card__note">{order.note}</p> : null}
                 </article>

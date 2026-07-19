@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Allow administrators and baristas to add menu items."
+**Input**: User description: "Allow administrators and baristas to add menu items, change the Matcha Latte picture, and let members choose small, medium, or large drinks."
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -55,6 +55,23 @@ As an administrator or barista, I can see the same current menu and receive imme
 1. **Given** a menu change was saved, **When** another authorized staff member opens menu management, **Then** they see the same current menu state.
 2. **Given** saving fails, **When** the operation completes, **Then** the previous menu state remains visible and the staff member receives an error message.
 
+---
+
+### User Story 4 - Choose a Drink Size (Priority: P1)
+
+As a member, I can choose Small, Medium, or Large for each drink so that the barista prepares the amount I expect.
+
+**Why this priority**: Size is part of the core order details and must be unambiguous to both the member and barista.
+
+**Independent Test**: Add three drinks to one order using each size, place the order, and verify the selected size appears in the order review, status, history, and barista board.
+
+**Acceptance Scenarios**:
+
+1. **Given** a member is configuring a drink, **When** they select Small, Medium, or Large and add it, **Then** that size is shown in the cart and saved with the order.
+2. **Given** a barista views an order, **When** preparation details are displayed, **Then** the selected size is clearly visible.
+3. **Given** an order created before sizes were introduced, **When** it is displayed, **Then** it remains readable as a Medium drink.
+4. **Given** an administrator renames a size, **When** members start a new order, **Then** the new name appears while existing order history retains the name used when each order was placed.
+
 ### Edge Cases
 
 - Names containing only whitespace are rejected.
@@ -64,6 +81,8 @@ As an administrator or barista, I can see the same current menu and receive imme
 - A member who already selected a drink that becomes inactive before submission receives an unavailable-menu message and can choose again.
 - Missing drink artwork uses a consistent default image and does not block menu creation.
 - Multiple staff members changing the same drink see the latest saved state after the operation completes.
+- Each cart item retains its own size when a member orders multiple drinks.
+- Missing or unsupported size values are rejected rather than silently changed.
 
 ## Requirements *(mandatory)*
 
@@ -83,13 +102,23 @@ As an administrator or barista, I can see the same current menu and receive imme
 - **FR-012**: The member ordering experience and public menu preview MUST derive active choices from the same current menu.
 - **FR-013**: Drinks without custom artwork MUST use a consistent fallback image.
 - **FR-014**: Menu management MUST be usable without horizontal scrolling at a 390-pixel viewport width, with touch targets suitable for phone use.
-- **FR-015**: Menu management MUST NOT introduce pricing, payments, inventory, recipes, size options, or destructive deletion.
+- **FR-015**: Menu management MUST NOT introduce pricing, payments, inventory, recipes, or destructive deletion.
+- **FR-016**: Members MUST be able to select Small, Medium, or Large for every active drink.
+- **FR-017**: New drink selections MUST default to Medium until the member deliberately chooses another size.
+- **FR-018**: The selected size MUST be preserved independently for each cart item and order.
+- **FR-019**: Order review, member status/history, and barista views MUST display the selected size.
+- **FR-020**: Orders created before size selection was introduced MUST remain readable as Medium.
+- **FR-021**: Administrators MUST be able to rename the display labels for the three size choices from the Admin panel.
+- **FR-022**: Baristas, customers, and signed-out users MUST NOT be able to rename size labels.
+- **FR-023**: Size labels MUST be nonblank, no longer than 20 characters, and unique without regard to capitalization or surrounding whitespace.
+- **FR-024**: Each order MUST preserve the size label shown when that order was placed so later renames do not rewrite history.
 
 ### Key Entities
 
 - **Menu Item**: A drink staff may offer, including its stable identity, display name, dairy-milk behavior, availability, display position, and optional artwork reference.
 - **Staff Member**: An authenticated administrator or barista authorized to manage the menu.
 - **Order**: A member or guest drink request that retains its relationship to the selected menu item even if that item later becomes unavailable.
+- **Drink Size**: One of three stable size slots, initially named Small, Medium, and Large, with administrator-editable display labels.
 
 ## Success Criteria *(mandatory)*
 
@@ -101,6 +130,7 @@ As an administrator or barista, I can see the same current menu and receive imme
 - **SC-004**: All historical orders remain readable after any sequence of menu availability changes.
 - **SC-005**: In acceptance testing, customers and signed-out users are unable to complete any menu-changing action in 100% of attempts.
 - **SC-006**: The add, validation-error, availability-change, and member-order journeys complete without horizontal overflow on a 390-pixel viewport.
+- **SC-007**: In acceptance testing, 100% of placed orders show the same selected size in cart, member status/history, and barista views.
 
 ## Assumptions
 
@@ -110,3 +140,5 @@ As an administrator or barista, I can see the same current menu and receive imme
 - Custom image upload is not required for the first version; a shared fallback image is sufficient.
 - Removing a drink means marking it unavailable rather than deleting it.
 - Existing hot and iced choices apply to every newly added drink.
+- Small, Medium, and Large apply to every drink; per-drink size availability is outside this version.
+- Administrators may rename size labels, but cannot add, remove, or reorder the three stable size slots.

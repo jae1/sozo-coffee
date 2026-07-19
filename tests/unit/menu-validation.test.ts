@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMenuItemSchema, createOrderSchema, updateMenuAvailabilitySchema } from "@/lib/validation/schemas";
+import { createMenuItemSchema, createOrderSchema, updateMenuAvailabilitySchema, updateMenuItemConfigurationSchema } from "@/lib/validation/schemas";
 import { createMenuItemId } from "@/lib/menu/manage-menu";
 
 describe("staff menu validation", () => {
@@ -24,11 +24,27 @@ describe("staff menu validation", () => {
       identity: { type: "guest", name: "Sam" },
       menuItemId: "seasonal-flat-white",
       temperature: "hot",
+      size: "medium",
     }).success).toBe(true);
     expect(updateMenuAvailabilitySchema.safeParse({ id: "seasonal-flat-white", isActive: false }).success).toBe(true);
   });
 
   it("rejects unsafe identifiers", () => {
     expect(updateMenuAvailabilitySchema.safeParse({ id: "../latte", isActive: true }).success).toBe(false);
+  });
+
+  it("validates per-drink defaults against available choices", () => {
+    const configuration = {
+      id: "cortado",
+      displayName: "Cortado",
+      usesDairyMilk: true,
+      availableSizes: ["small", "medium"],
+      defaultSize: "small",
+      availableTemperatures: ["hot"],
+      defaultTemperature: "hot",
+    };
+    expect(updateMenuItemConfigurationSchema.safeParse(configuration).success).toBe(true);
+    expect(updateMenuItemConfigurationSchema.safeParse({ ...configuration, defaultSize: "large" }).success).toBe(false);
+    expect(updateMenuItemConfigurationSchema.safeParse({ ...configuration, availableTemperatures: [] }).success).toBe(false);
   });
 });

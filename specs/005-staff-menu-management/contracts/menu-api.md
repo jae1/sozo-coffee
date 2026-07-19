@@ -75,3 +75,7 @@ Returns the updated menu item.
 ## Order validation compatibility
 
 `POST /api/orders` accepts any syntactically valid bounded menu identifier. The order service still rejects missing or inactive items with `400 invalid_menu`.
+
+## Admin size-name contract
+
+`GET /api/admin/sizes` returns the three size slots in display order. `PATCH /api/admin/sizes` accepts a stable `id` (`small`, `medium`, or `large`) and a unique trimmed `displayName` of 1-20 characters. Both actions require an administrator session; other roles receive `403 forbidden`.

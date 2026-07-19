@@ -26,6 +26,16 @@ All commands must pass without new warnings or failures.
 5. Open Order as a member and confirm Cappuccino is selectable with fallback artwork.
 6. Place a hot Cappuccino order and confirm it appears on the barista board.
 
+## Drink size flow
+
+1. Add Small, Medium, and Large drinks to one cart.
+2. Confirm each cart row displays its own size.
+3. Place the order and confirm size appears in member status/history and the barista board.
+4. Submit an unsupported size directly and verify the order is rejected.
+5. In Admin, rename Large to `Big`, start a new order, and confirm `Big` appears as the third choice.
+6. Confirm orders placed before the rename retain their original size label.
+7. Confirm a barista or customer cannot call the size-name update action.
+
 ## Barista add flow
 
 1. Sign in as a barista and open the Board.
@@ -50,4 +60,4 @@ All commands must pass without new warnings or failures.
 
 ## Mobile acceptance
 
-At 390px width, verify the add form, active/inactive list, availability actions, feedback, ordering grid, and fallback artwork have no horizontal scrolling and all interactive targets remain comfortably tappable.
+At 390px width, verify the add form, active/inactive list, availability actions, feedback, ordering grid, size controls, and fallback artwork have no horizontal scrolling and all interactive targets remain comfortably tappable.

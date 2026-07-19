@@ -6,7 +6,7 @@
 
 ## Summary
 
-Allow authenticated administrators and baristas to add drinks and change their availability from a shared, mobile-friendly menu-management surface. The implementation keeps `menu_items` as the authoritative source, removes the three-item assumptions from validation and UI types, adds staff-only menu endpoints, and renders member-facing menu previews from active database records. Historical orders continue to reference inactive items; no destructive deletion, pricing, inventory, or image-upload service is introduced.
+Allow authenticated administrators and baristas to add drinks and change their availability from a shared, mobile-friendly menu-management surface. Members can select Small, Medium, or Large for every drink, and that choice remains visible through order review, history, status, and preparation. The implementation keeps `menu_items` as the authoritative source, removes fixed-menu assumptions, and preserves older orders with a Medium default.
 
 ## Technical Context
 
@@ -14,7 +14,7 @@ Allow authenticated administrators and baristas to add drinks and change their a
 
 **Primary Dependencies**: Existing Next.js, React, Supabase SSR/client, Zod, and Tailwind/CSS setup; no new runtime dependency
 
-**Storage**: Existing Supabase PostgreSQL `menu_items` and `orders` tables, extended with optional artwork metadata and normalized-name uniqueness
+**Storage**: Existing Supabase PostgreSQL `menu_items` and `orders` tables, extended with optional artwork metadata, normalized-name uniqueness, and an order size field
 
 **Testing**: Vitest unit tests, TypeScript typecheck, ESLint, production build, Playwright or local browser validation at 390px
 
@@ -24,7 +24,7 @@ Allow authenticated administrators and baristas to add drinks and change their a
 
 **Performance Goals**: Staff menu loads and successful changes feel immediate at the project's small scale; ordering retains the under-30-second member goal
 
-**Constraints**: Preserve existing auth and order behavior; staff-only writes; no new services or dependencies; no destructive menu deletion; active menu cannot become empty; 390px viewport without horizontal overflow
+**Constraints**: Preserve existing auth and order behavior; staff-only menu writes; no new services or dependencies; no destructive menu deletion; active menu cannot become empty; sizes limited to Small, Medium, and Large; 390px viewport without horizontal overflow
 
 **Scale/Scope**: Roughly nine regular members, occasional guests, two staff roles, and a small menu expected to remain below dozens of drinks
 

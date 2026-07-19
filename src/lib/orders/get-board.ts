@@ -1,10 +1,12 @@
-import type { BoardData, BoardOrder, MenuChoice } from "@/types/coffee";
+import type { BoardData, BoardOrder, DrinkSize, MenuChoice, Temperature } from "@/types/coffee";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 type OrderRow = {
   id: string;
   customer_name: string;
   temperature: "hot" | "iced";
+  size: "small" | "medium" | "large";
+  size_name: string;
   milk: "dairy" | null;
   note: string | null;
   status: "ordered" | "in_progress" | "ready";
@@ -19,17 +21,18 @@ export function isVisibleReady(readyAt: string | null, now = Date.now()) {
 
 export async function getBoard(): Promise<BoardData> {
   const db = createAdminClient();
-  const [{ data: session }, { data: members }, { data: menu }] = await Promise.all([
+  const [{ data: session }, { data: members }, { data: menu }, { data: sizes }] = await Promise.all([
     db.from("coffee_sessions").select("id,status").eq("status", "open").maybeSingle(),
     db.from("members").select("id,display_name,disambiguator").eq("is_active", true).order("sort_order"),
-    db.from("menu_items").select("id,display_name,uses_dairy_milk,image_path").eq("is_active", true).order("sort_order"),
+    db.from("menu_items").select("id,display_name,uses_dairy_milk,image_path,allow_hot,allow_iced,default_temperature,default_size,menu_item_sizes(size)").eq("is_active", true).is("archived_at", null).order("sort_order"),
+    db.from("drink_sizes").select("id,display_name").order("sort_order"),
   ]);
 
   let orders: BoardOrder[] = [];
   if (session) {
     const { data, error } = await db
       .from("orders")
-      .select("id,customer_name,temperature,milk,note,status,ordered_at,ready_at,menu_items(display_name)")
+      .select("id,customer_name,temperature,size,size_name,milk,note,status,ordered_at,ready_at,menu_items(display_name)")
       .eq("session_id", session.id)
       .order("ordered_at");
     if (error) throw error;
@@ -42,6 +45,8 @@ export async function getBoard(): Promise<BoardData> {
           customerName: order.customer_name,
           drink: item?.display_name ?? "Coffee",
           temperature: order.temperature,
+          size: order.size,
+          sizeLabel: order.size_name,
           milk: order.milk,
           note: order.note,
           status: order.status,
@@ -63,7 +68,12 @@ export async function getBoard(): Promise<BoardData> {
       displayName: item.display_name,
       usesDairyMilk: item.uses_dairy_milk,
       imagePath: item.image_path,
+      availableSizes: (item.menu_item_sizes ?? []).map((entry) => entry.size) as DrinkSize[],
+      defaultSize: item.default_size as DrinkSize,
+      availableTemperatures: [item.allow_hot ? "hot" : null, item.allow_iced ? "iced" : null].filter(Boolean) as Temperature[],
+      defaultTemperature: item.default_temperature as Temperature,
     })) as MenuChoice[],
+    sizes: (sizes ?? []).map((size) => ({ id: size.id, displayName: size.display_name })),
     orders,
   };
 }

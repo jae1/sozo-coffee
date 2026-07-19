@@ -92,12 +92,10 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
       <SiteHeader />
       <AppTabs session={session} />
 
-      <main className="page-container barista-page">
+      <main className="page-container barista-page" id="main-content" tabIndex={-1}>
         <div className="barista-hero">
           <div className="page-heading">
-            <p className="eyebrow">Barista station</p>
             <h1>Order board</h1>
-            <p>Manage orders in the order they arrive.</p>
           </div>
           <div className="page-toolbar">
             {board.session ? (
@@ -146,7 +144,7 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
                       active
                         ? "border-[var(--green)] bg-[var(--green-soft)] text-[var(--green)]"
                         : accepts
-                          ? "border-dashed border-[#9ba99f] bg-white"
+                          ? "border-dashed border-[#a9bcc3] bg-white"
                           : "border-transparent bg-[var(--surface-soft)] text-[var(--muted)]"
                     }`}
                     key={target.status}
@@ -194,11 +192,11 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
                         <h3 className="barista-customer-name">{order.customerName}</h3>
-                        <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${order.status === "ordered" ? "bg-[var(--orange-soft)] text-[var(--orange)]" : "bg-[var(--surface-soft)] text-[var(--coffee)]"}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-sm font-bold ${order.status === "ordered" ? "bg-[var(--orange-soft)] text-[var(--orange)]" : "bg-[var(--surface-soft)] text-[var(--coffee)]"}`}>
                           {order.status === "ordered" ? "Received" : "In progress"}
                         </span>
                       </div>
-                      <p className="mt-2 font-bold">{order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p>
+                      <p className="mt-2 font-bold">{order.sizeLabel} · {order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p>
                       {order.note ? <p className="mt-2 border-l-2 border-[var(--line)] pl-3 text-sm text-[var(--muted)]">{order.note}</p> : null}
                     </div>
                     <button
@@ -223,7 +221,7 @@ export function BaristaExperience({ initial, session }: { initial: BoardData; se
                 {completed.map((order) => (
                   <article className="grid gap-3 border-b border-[var(--line)] p-5 last:border-b-0 sm:grid-cols-[72px_minmax(0,1fr)_120px] sm:items-center" key={order.id}>
                     <div className="order-number order-number--small">#{order.orderNumber}</div>
-                    <div><h3 className="font-black">{order.customerName}</h3><p className="mt-1 text-sm text-[var(--muted)]">{order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p></div>
+                    <div><h3 className="font-black">{order.customerName}</h3><p className="mt-1 text-sm text-[var(--muted)]">{order.sizeLabel} · {order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p></div>
                     <span className="text-sm font-bold text-[var(--green)] sm:text-right">Ready</span>
                   </article>
                 ))}

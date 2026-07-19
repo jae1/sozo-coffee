@@ -70,7 +70,7 @@
 
 - [x] T020 [US3] Return deterministic no-store responses and actionable errors from `src/app/api/staff/menu/route.ts`
 - [x] T021 [US3] Refresh staff menu state after successful mutations and failed concurrency attempts in `src/components/menu/menu-management.tsx`
-- [ ] T022 [US3] Replace the hard-coded home preview with active menu data in `src/app/page.tsx` and `src/components/home/home-experience.tsx`
+- [x] T022 [US3] Replace the hard-coded home preview with active menu data in `src/app/page.tsx` and `src/components/home/home-experience.tsx`
 
 **Checkpoint**: All menu surfaces agree after reload and both staff roles receive reliable feedback.
 
@@ -81,10 +81,24 @@
 **Purpose**: Complete repository-wide quality and end-to-end acceptance.
 
 - [x] T023 [P] Update seed conflict behavior and default artwork metadata in `supabase/seed.sql`
-- [ ] T024 [P] Add staff menu management coverage to `tests/e2e/barista-queue.spec.ts` and a new `tests/e2e/admin-menu.spec.ts`
+- [x] T024 [P] Add staff menu management coverage to `tests/e2e/barista-queue.spec.ts` and a new `tests/e2e/admin-menu.spec.ts`
 - [x] T025 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`, fixing feature-related failures
 - [ ] T026 Exercise every role, validation, synchronization, history, and 390px scenario in `specs/005-staff-menu-management/quickstart.md`
-- [ ] T027 Mark completed implementation tasks in `specs/005-staff-menu-management/tasks.md`
+- [x] T027 Mark completed implementation tasks in `specs/005-staff-menu-management/tasks.md`
+
+## Phase 7: Drink Sizes and Matcha Artwork
+
+- [x] T028 Add and connect a project-local Matcha Latte menu image in `public/matcha-latte.png`
+- [x] T029 Add backward-compatible Small, Medium, and Large order persistence in `supabase/migrations/008_order_sizes.sql`
+- [x] T030 Add size types and request validation in `src/types/coffee.ts` and `src/lib/validation/schemas.ts`
+- [x] T031 Persist and return size through order creation, board, and history services
+- [x] T032 Add a mobile-friendly size selector and size-aware cart summary in `src/components/order/order-experience.tsx`
+- [x] T033 Display size in member board, account history, and barista preparation views
+- [x] T034 Add unit and end-to-end size coverage and re-run all validation
+- [x] T035 Add administrator-editable size-name persistence and order label snapshots in `supabase/migrations/009_editable_size_names.sql`
+- [x] T036 Add admin-only size-name services and API routes in `src/lib/menu/manage-sizes.ts` and `src/app/api/admin/sizes/route.ts`
+- [x] T037 Add responsive Admin size-name controls in `src/components/admin/size-management.tsx`
+- [x] T038 Add rename authorization, validation, history, and mobile browser coverage and re-run all validation
 
 ---
 
