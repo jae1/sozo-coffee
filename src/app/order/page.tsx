@@ -14,5 +14,5 @@ export default async function OrderPage({
   if (!memberSession) redirect("/");
   const params = await searchParams;
   const initialTab = params?.tab === "status" ? "status" : "order";
-  return <OrderExperience initial={initial} initialTab={initialTab} key={initialTab} memberSession={memberSession} />;
+  return <OrderExperience initial={initial} initialTab={initialTab} memberSession={memberSession} />;
 }

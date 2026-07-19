@@ -32,11 +32,24 @@ export async function createOrder(
 
   const { data: menu } = await db
     .from("menu_items")
-    .select("id,uses_dairy_milk")
+    .select("id,uses_dairy_milk,allow_hot,allow_iced,menu_item_sizes(size)")
     .eq("id", input.menuItemId)
     .eq("is_active", true)
     .maybeSingle();
   if (!menu) return { kind: "invalid_menu" as const };
+  if ((input.temperature === "hot" && !menu.allow_hot) || (input.temperature === "iced" && !menu.allow_iced)) {
+    return { kind: "invalid_temperature" as const };
+  }
+  if (!(menu.menu_item_sizes ?? []).some((option) => option.size === input.size)) {
+    return { kind: "invalid_size" as const };
+  }
+
+  const { data: size } = await db
+    .from("drink_sizes")
+    .select("display_name")
+    .eq("id", input.size)
+    .maybeSingle();
+  if (!size) return { kind: "invalid_size" as const };
 
   const { data, error } = await db
     .from("orders")
@@ -48,6 +61,8 @@ export async function createOrder(
       is_guest: input.identity.type === "guest",
       menu_item_id: menu.id,
       temperature: input.temperature,
+      size: input.size,
+      size_name: size.display_name,
       milk: menu.uses_dairy_milk ? "dairy" : null,
       note: input.note || null,
       push_subscription: input.pushSubscription ?? null,

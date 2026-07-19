@@ -3,8 +3,9 @@
 import type { MemberSession } from "@/lib/auth/member-session";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import type { MenuChoice } from "@/types/coffee";
 
-export function HomeExperience({ session }: { session: MemberSession | null }) {
+export function HomeExperience({ session, menu }: { session: MemberSession | null; menu: MenuChoice[] }) {
   const [loginOpen, setLoginOpen] = useState(!session);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
@@ -72,15 +73,11 @@ export function HomeExperience({ session }: { session: MemberSession | null }) {
           <h2>Pick your favorite.</h2>
         </div>
         <div className="home-drinks">
-          {[
-            ["Americano", "/americano.png"],
-            ["Latte", "/latte.png"],
-            ["Mocha", "/mocha.png"],
-          ].map(([name, image]) => (
-            <Link className="home-drink" href="/order" key={name}>
+          {menu.map((item) => (
+            <Link className="home-drink" href="/order" key={item.id}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="" src={image} />
-              <span>{name}</span>
+              <img alt="" src={item.imagePath ?? "/americano.png"} />
+              <span>{item.displayName}</span>
             </Link>
           ))}
         </div>

@@ -30,9 +30,8 @@ export function AccountExperience({
     <div className="app-shell">
       <SiteHeader />
       <AppTabs session={session} />
-      <main className="page-container account-dashboard">
+      <main className="page-container account-dashboard" id="main-content" tabIndex={-1}>
         <div className="page-heading">
-          <p className="eyebrow">Account</p>
           <h1>Your coffee history.</h1>
           <p>{session.email}</p>
         </div>
@@ -44,8 +43,8 @@ export function AccountExperience({
           {history.frequent.length ? (
             <div className="grid gap-3 sm:grid-cols-3">
               {history.frequent.map((item) => (
-                <div className="panel compact-card" key={`${item.temperature}-${item.drink}`}>
-                  <p className="text-lg font-black">{item.temperature === "iced" ? "Iced" : "Hot"} {item.drink}</p>
+                <div className="panel compact-card" key={`${item.sizeLabel}-${item.temperature}-${item.drink}`}>
+                  <p className="text-lg font-black">{item.sizeLabel} · {item.temperature === "iced" ? "Iced" : "Hot"} {item.drink}</p>
                   <p className="mt-2 text-sm text-[var(--muted)]">Ordered {item.count} {item.count === 1 ? "time" : "times"}</p>
                 </div>
               ))}
@@ -65,8 +64,8 @@ export function AccountExperience({
             {visibleOrders.map((order) => (
               <article className="history-row" key={order.id}>
                 <div>
-                  <p className="font-black">{order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p>
-                  {order.note ? <p className="mt-1 text-xs text-[var(--muted)]">{order.note}</p> : null}
+                  <p className="font-black">{order.sizeLabel} · {order.temperature === "iced" ? "Iced" : "Hot"} {order.drink}</p>
+                  {order.note ? <p className="mt-1 text-sm text-[var(--muted)]">{order.note}</p> : null}
                 </div>
                 <time dateTime={order.orderedAt}>
                   {new Date(order.orderedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}

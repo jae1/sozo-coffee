@@ -15,19 +15,30 @@ export async function GET() {
 
   const { data, error } = await createAdminClient()
     .from("member_accounts")
-    .select("id,username,role,members(display_name)")
+    .select("id,username,email,role,members(display_name)")
     .order("created_at");
   if (error) return apiError(500, "members_failed", "Could not load members.");
 
-  return NextResponse.json(data.map((account) => {
+  const uniqueAccounts = new Map<string, {
+    accountId: string;
+    username: string;
+    displayName: string;
+    role: "customer" | "barista" | "admin";
+  }>();
+  for (const account of data) {
     const member = Array.isArray(account.members) ? account.members[0] : account.members;
-    return {
+    const username = account.email ?? account.username ?? account.id;
+    const normalizedIdentity = username.trim().toLowerCase();
+    const candidate = {
       accountId: account.id,
-      username: account.username,
+      username,
       displayName: member?.display_name ?? account.username,
       role: account.role,
     };
-  }));
+    const existing = uniqueAccounts.get(normalizedIdentity);
+    if (!existing || candidate.role === "admin") uniqueAccounts.set(normalizedIdentity, candidate);
+  }
+  return NextResponse.json(Array.from(uniqueAccounts.values()));
 }
 
 export async function PATCH(request: Request) {

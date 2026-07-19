@@ -19,6 +19,8 @@ export async function POST(request: Request) {
     if (result.kind === "duplicate") return apiError(409, "duplicate_request", "This order was already submitted.");
     if (result.kind === "invalid_identity") return apiError(400, "invalid_identity", "Please choose a valid name.");
     if (result.kind === "invalid_menu") return apiError(400, "invalid_menu", "That drink is not available.");
+    if (result.kind === "invalid_temperature") return apiError(400, "invalid_temperature", "That drink temperature is not available.");
+    if (result.kind === "invalid_size") return apiError(400, "invalid_size", "That drink size is not available.");
     return NextResponse.json(result.order, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch {
     return apiError(500, "order_failed", "We could not place the order. Please try again.");

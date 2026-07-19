@@ -13,8 +13,9 @@ const guestIdentity = z.object({
 export const createOrderSchema = z.object({
   requestId: z.string().uuid(),
   identity: z.discriminatedUnion("type", [memberIdentity, guestIdentity]),
-  menuItemId: z.enum(["americano", "latte", "mocha"]),
+  menuItemId: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
   temperature: z.enum(["hot", "iced"]),
+  size: z.enum(["small", "medium", "large"]),
   note: z.string().trim().max(120).optional().default(""),
   pushSubscription: z.object({
     endpoint: z.string().url(),
@@ -24,6 +25,42 @@ export const createOrderSchema = z.object({
       auth: z.string().min(1),
     }),
   }).nullable().optional(),
+});
+
+export const createMenuItemSchema = z.object({
+  displayName: z.string().trim().min(1, "Enter a drink name.").max(40),
+  usesDairyMilk: z.boolean(),
+});
+
+export const updateMenuAvailabilitySchema = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
+  isActive: z.boolean(),
+});
+
+export const archiveMenuItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
+});
+
+export const updateMenuItemConfigurationSchema = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
+  displayName: z.string().trim().min(1, "Enter a drink name.").max(40),
+  usesDairyMilk: z.boolean(),
+  availableSizes: z.array(z.enum(["small", "medium", "large"])).min(1, "Choose at least one size."),
+  defaultSize: z.enum(["small", "medium", "large"]),
+  availableTemperatures: z.array(z.enum(["hot", "iced"])).min(1, "Choose at least one temperature."),
+  defaultTemperature: z.enum(["hot", "iced"]),
+}).superRefine((value, context) => {
+  if (!value.availableSizes.includes(value.defaultSize)) {
+    context.addIssue({ code: "custom", message: "The default size must be available.", path: ["defaultSize"] });
+  }
+  if (!value.availableTemperatures.includes(value.defaultTemperature)) {
+    context.addIssue({ code: "custom", message: "The default temperature must be available.", path: ["defaultTemperature"] });
+  }
+});
+
+export const updateSizeNameSchema = z.object({
+  id: z.enum(["small", "medium", "large"]),
+  displayName: z.string().trim().min(1, "Enter a size name.").max(20),
 });
 
 export const pinSchema = z.object({

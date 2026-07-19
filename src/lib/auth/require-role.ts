@@ -9,6 +9,8 @@ export async function requireBaristaRole() {
   return { session };
 }
 
+export const requireStaffRole = requireBaristaRole;
+
 export async function requireAdminRole() {
   const session = await getMemberSession();
   if (!session || !isAdmin(session)) {

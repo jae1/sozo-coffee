@@ -1,6 +1,8 @@
 "use client";
 
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
+import type { MenuChoice } from "@/types/coffee";
+import Link from "next/link";
 import { FormEvent, useState, useSyncExternalStore } from "react";
 
 type Mode = "signin" | "signup";
@@ -13,7 +15,7 @@ function getRememberedEmailSnapshot() {
   return window.localStorage.getItem("sozo_remembered_email") ?? "";
 }
 
-export function LoginPageExperience() {
+export function LoginPageExperience({ menu = [] }: { menu?: MenuChoice[] }) {
   const [mode, setMode] = useState<Mode>("signin");
   const [resetOpen, setResetOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -176,6 +178,24 @@ export function LoginPageExperience() {
           ) : null}
         </div>
       </section>
+      {menu.length > 0 ? (
+        <section aria-labelledby="login-menu-title" className="login-menu-preview">
+          <div>
+            <p className="eyebrow">Today&apos;s menu</p>
+            <h2 id="login-menu-title">See what we&apos;re serving.</h2>
+            <p>Sign in to customize a drink and place your order.</p>
+          </div>
+          <div className="home-drinks">
+            {menu.map((item) => (
+              <Link className="home-drink" href="/order" key={item.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" src={item.imagePath ?? "/americano.png"} />
+                <span>{item.displayName}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }
